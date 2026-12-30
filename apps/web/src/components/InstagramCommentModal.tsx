@@ -79,7 +79,7 @@ export default function InstagramCommentModal({
         setComments(data.comments || []);
       }
     } catch (err) {
-      console.error("Failed to load comments:", err);
+      if (!silent) console.warn("Failed to load comments:", err);
     } finally {
       if (!silent) setLoading(false);
     }

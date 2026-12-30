@@ -235,6 +235,9 @@ export const getPosts = async (req: AuthRequest, res: Response) => {
     if (filterIndustryName) {
       whereClause.acceptedIndustryName = { contains: filterIndustryName };
     }
+    if (!req.query.userId && req.query.includePrivate !== 'true' && !filterCollegeName && !filterIndustryName) {
+      whereClause.isPrivate = false;
+    }
 
     const posts = await prisma.post.findMany({
       where: Object.keys(whereClause).length > 0 ? whereClause : undefined,
@@ -381,7 +384,7 @@ export const updatePost = async (req: AuthRequest, res: Response) => {
 // POST /api/posts — Create a new complaint
 export const createPost = async (req: AuthRequest, res: Response) => {
   try {
-    const { title, description, category, location, district, state, lat, lng } = req.body;
+    const { title, description, category, location, district, state, lat, lng, isPrivate } = req.body;
     const userId = req.user!.id;
 
     if (!title || !description) {
@@ -398,6 +401,7 @@ export const createPost = async (req: AuthRequest, res: Response) => {
         title,
         description,
         category: category || 'General',
+        isPrivate: isPrivate === true || isPrivate === 'true',
         location,
         district,
         state,

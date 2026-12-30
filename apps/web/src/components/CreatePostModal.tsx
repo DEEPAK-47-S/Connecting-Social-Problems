@@ -48,6 +48,7 @@ export default function CreatePostModal({ onClose, onPosted }: Props) {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("Water Management");
+  const [isPrivate, setIsPrivate] = useState(false);
   
   // Detailed Location States
   const [landmark, setLandmark] = useState("");
@@ -219,6 +220,7 @@ export default function CreatePostModal({ onClose, onPosted }: Props) {
       formData.append("title", title.trim());
       formData.append("description", description.trim());
       formData.append("category", category);
+      formData.append("isPrivate", String(isPrivate));
       formData.append("location", formattedLocation);
       formData.append("district", district);
       formData.append("state", state);
@@ -515,7 +517,16 @@ export default function CreatePostModal({ onClose, onPosted }: Props) {
         </form>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-end p-5 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 border-t border-zinc-100 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/50">
+          <label className="flex items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-300 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={isPrivate}
+              onChange={(e) => setIsPrivate(e.target.checked)}
+              className="h-4 w-4 rounded border-zinc-300 text-indigo-600 focus:ring-indigo-500"
+            />
+            <span>Private Complaint (hide from public feed, send directly to colleges)</span>
+          </label>
           
 
           <div className="flex items-center gap-2">

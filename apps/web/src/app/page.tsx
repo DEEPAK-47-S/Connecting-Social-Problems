@@ -723,13 +723,20 @@ export default function HomePage() {
   <header
   className={`px-4 sm:px-8 py-3 md:py-0 min-h-[4rem] md:h-16 flex items-center border-b backdrop-blur-md sticky top-0 z-40 bg-white/90 border-zinc-200 text-zinc-900 shadow-sm dark:bg-black/90 dark:border-zinc-800/80 dark:text-white`}
   >
-  <div className="max-w-xl mx-auto w-full flex flex-row items-center justify-between gap-2">
+  <div className="max-w-4xl mx-auto w-full flex flex-row items-center justify-between gap-2">
   <Link href="/" className="flex items-center justify-start gap-2 group">
   <Image src="/logo.jpg" alt="Logo" width={36} height={36} className="rounded-full shadow-lg group-hover:scale-105 transition-transform flex-shrink-0 object-cover" />
   <span className="font-black text-[15px] sm:text-lg tracking-tight italic break-words leading-tight">
   Connecting Social Problem
   </span>
   </Link>
+
+  <nav className="hidden md:flex items-center gap-4 text-xs font-semibold text-zinc-600 dark:text-zinc-300">
+    <Link href="/submit-challenge" className="hover:text-rose-500 transition">Submit</Link>
+    <Link href="/university" className="hover:text-rose-500 transition">University</Link>
+    <Link href="/industry" className="hover:text-rose-500 transition">Industry</Link>
+    <Link href="/government" className="hover:text-rose-500 transition">Government</Link>
+  </nav>
 
  <div className="flex items-center gap-2.5">
  {/* Theme Toggle (Dark / Light) */}
@@ -842,8 +849,8 @@ export default function HomePage() {
  </button>
  </div>
 
- {/* District & Category Scroll Bar */}
- <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs">
+ {/* District & Category Filter Bar */}
+ <div className="flex flex-wrap items-center gap-2 pb-1 text-xs">
  <div
  className={`flex items-center gap-1 px-3 py-1.5 rounded-full border flex-shrink-0 bg-white border-zinc-300 text-zinc-900 shadow-sm dark:bg-zinc-900 dark:border-zinc-800 dark:text-white`}
  >

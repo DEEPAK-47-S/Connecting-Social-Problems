@@ -4,8 +4,8 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 // ============================================
@@ -72,6 +72,7 @@ model Post {
   lng                  Float?
 
   category             String   @default("General")
+  isPrivate            Boolean  @default(false)
   status               String   @default("SUBMITTED")
   statusMessage        String?
   aiAnalysis           String?
